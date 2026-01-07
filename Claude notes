@@ -1,0 +1,8 @@
+Claude notes
+
+install claude code
+curl -fsSL https://claude.ai/install.sh | bash
+
+shift tab, shift tab to go into Plan mode
+
+idea: a meme maker app

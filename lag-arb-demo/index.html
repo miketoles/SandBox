@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lag Arbitrage Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="page">
+      <section class="top-grid">
+        <article class="card profile-card">
+          <div class="profile-header">
+            <div class="avatar"></div>
+            <div>
+              <h1>Lag Arb Demo</h1>
+              <p class="subtle">Joined Aug 2025 · 22.4k views</p>
+            </div>
+            <button class="icon-btn" type="button">25</button>
+          </div>
+          <div class="profile-stats">
+            <div>
+              <p class="stat-label">Positions Value</p>
+              <p class="stat-value">$145.1k</p>
+            </div>
+            <div>
+              <p class="stat-label">Biggest Win</p>
+              <p class="stat-value">$69.8k</p>
+            </div>
+            <div>
+              <p class="stat-label">Predictions</p>
+              <p class="stat-value" id="predictionCount">0</p>
+            </div>
+          </div>
+          <div class="profile-footer">
+            <span class="pill">Synthetic Account</span>
+            <button class="btn" id="toggleStream">Pause Stream</button>
+          </div>
+          <canvas id="signalChart" width="520" height="140"></canvas>
+        </article>
+
+        <article class="card pnl-card">
+          <div class="pnl-header">
+            <div>
+              <p class="stat-label">Profit/Loss</p>
+              <p class="pnl-value" id="pnlValue">$0.00</p>
+              <p class="subtle">All-Time</p>
+            </div>
+            <div class="range-toggle">
+              <button class="range active" type="button">1D</button>
+              <button class="range" type="button">1W</button>
+              <button class="range" type="button">1M</button>
+              <button class="range" type="button">ALL</button>
+            </div>
+          </div>
+          <canvas id="equityChart" width="520" height="220"></canvas>
+        </article>
+      </section>
+
+      <section class="card controls">
+        <div class="controls-header">
+          <h2>Simulation Controls</h2>
+          <p class="subtle">Tune the fake data generator in real time.</p>
+        </div>
+        <div class="controls-grid">
+          <label class="control">
+            <span>Volatility</span>
+            <input type="range" id="volatilityInput" min="6" max="28" step="1" />
+            <span class="control-value" id="volatilityValue"></span>
+          </label>
+          <label class="control">
+            <span>Lag Factor</span>
+            <input type="range" id="lagInput" min="0.02" max="0.18" step="0.01" />
+            <span class="control-value" id="lagValue"></span>
+          </label>
+          <label class="control">
+            <span>Entry Threshold (c)</span>
+            <input type="range" id="thresholdInput" min="0.06" max="0.24" step="0.01" />
+            <span class="control-value" id="thresholdValue"></span>
+          </label>
+          <label class="control">
+            <span>PnL Scale</span>
+            <input type="range" id="scaleInput" min="1200" max="8000" step="100" />
+            <span class="control-value" id="scaleValue"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="positions card">
+        <div class="tabs">
+          <button class="tab active" type="button">Positions</button>
+          <button class="tab" type="button">Activity</button>
+        </div>
+
+        <div class="filters">
+          <div class="chip-row">
+            <button class="chip active" type="button">Active</button>
+            <button class="chip" type="button">Closed</button>
+          </div>
+          <div class="search-row">
+            <input type="search" placeholder="Search positions" />
+            <button class="filter-btn" type="button">Profit/Loss</button>
+          </div>
+        </div>
+
+        <div class="table-header">
+          <span>Result</span>
+          <span>Market</span>
+          <span class="align-right">Total Bet</span>
+          <span class="align-right">Amount Won</span>
+          <span></span>
+        </div>
+        <ul class="positions-list" id="tradeTape"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
